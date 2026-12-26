@@ -388,7 +388,8 @@ function renderCarChoices(container){
 function renderCarGrids(){renderCarChoices(carGrid);renderCarChoices(garageCarGrid);}
 function selectCar(index){
  selectedIndex=index;
- [...carGrid.children,...garageCarGrid.children].forEach((el,i)=>el.classList.toggle("active",i===index));
+ [...carGrid.children].forEach((el,i)=>el.classList.toggle("active",i===index));
+ [...garageCarGrid.children].forEach((el,i)=>el.classList.toggle("active",i===index));
  $("selectedName").textContent=cars[index].name;
  spawnPlayerCar();
  updateTuneControls();
@@ -640,7 +641,7 @@ $("garageBackBtn").addEventListener("click",closeGarage);
 $("garageDriveBtn").addEventListener("click",driveFromGarage);
 $("menuGarageBtn").addEventListener("click",openGarage);
 $("garageBtn").addEventListener("click",openGarage);
-$("backBtn").addEventListener("click",openGarage);
+
 addEventListener("keydown",e=>{
  const k=e.key.toLowerCase();keys[k]=true;
  if([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(k))e.preventDefault();
