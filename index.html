@@ -72,6 +72,47 @@ h1 span{color:var(--mint)}
 #touch-controls{display:none;position:absolute;inset:auto 12px 135px 12px;justify-content:space-between;pointer-events:none}
 .touch-group{display:flex;gap:8px}
 .touch-controls button{pointer-events:auto;width:52px;height:52px;border:1px solid #ffffff44;border-radius:50%;background:#071724a8;color:white;font-weight:900;touch-action:none}
+#garage,#editor{position:fixed;inset:0;z-index:12;display:none;place-items:center;padding:18px;background:#030b12d9;backdrop-filter:blur(9px);overflow:auto}
+.garage-shell,.editor-shell{width:min(1120px,100%);max-height:calc(100% - 4px);overflow:auto;border:1px solid #ffffff2d;border-radius:20px;background:linear-gradient(145deg,#0a1723f5,#102a39f2);box-shadow:0 28px 100px #000b;padding:22px}
+.garage-head,.editor-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.garage-head h2,.editor-head h2{margin:0;font-size:clamp(24px,4vw,36px);letter-spacing:1px}
+.garage-head h2 span,.editor-head h2 span{color:var(--mint)}
+.garage-head p,.editor-head p{margin:5px 0 0;color:#93aab5;font-size:11px}
+.garage-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ghost-btn,.small-btn{border:1px solid #ffffff2d;border-radius:9px;background:#ffffff0c;color:#d8e8ed;padding:10px 13px;font-size:11px;font-weight:900;cursor:pointer}
+.ghost-btn:hover,.small-btn:hover{border-color:var(--mint);color:var(--mint)}
+.garage-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:15px;margin-top:18px}
+.garage-panel{border:1px solid #ffffff20;border-radius:14px;background:#ffffff08;padding:16px;min-width:0}
+.garage-panel h3{margin:0 0 13px;font-size:13px;letter-spacing:2px;color:#dce9ed}
+.garage-cargrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.garage-cargrid .car-choice{padding:8px 4px}
+.garage-cargrid .car-choice strong{font-size:11px}
+.tune-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:13px}
+.tune-row label{font-size:11px;color:#a9bdc6;font-weight:800}
+.tune-row output{font-size:11px;color:var(--mint);font-weight:900}
+.tune-row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--mint)}
+.paint-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;color:#a9bdc6;font-size:11px;font-weight:800}
+.paint-row input{width:58px;height:34px;border:1px solid #ffffff40;border-radius:8px;background:transparent;cursor:pointer}
+.toggle-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.toggle-chip{border:1px solid #ffffff2a;border-radius:8px;background:#ffffff09;padding:9px 11px;color:#b8c9d0;font-size:11px;cursor:pointer}
+.toggle-chip.active{border-color:var(--mint);background:#53f2cb18;color:var(--mint)}
+#courseGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.course-choice{border:1px solid #ffffff24;border-radius:10px;background:#ffffff08;color:#dce9ed;padding:12px;text-align:left;cursor:pointer;min-height:73px}
+.course-choice strong{display:block;font-size:12px}
+.course-choice small{display:block;color:#91a7b1;font-size:10px;margin-top:5px;line-height:1.4}
+.course-choice.active{border-color:var(--mint);background:#53f2cb16;box-shadow:inset 0 0 0 1px #53f2cb44}
+.course-choice.custom strong:after{content:"  MY TRACK";color:var(--mint);font-size:8px;letter-spacing:1px}
+#editor{z-index:14}
+.editor-shell{width:min(760px,100%)}
+.editor-tools{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}
+#editorCanvas{width:100%;max-height:54vh;aspect-ratio:4/3;display:block;border:1px solid #ffffff35;border-radius:12px;background:#14232b;touch-action:manipulation;cursor:crosshair}
+.editor-help{font-size:11px;line-height:1.7;color:#a2b6bf;margin:10px 0}
+.editor-save-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.editor-save-row input{flex:1;min-width:160px;border:1px solid #ffffff30;border-radius:9px;background:#06121c;color:#fff;padding:11px 12px}
+.editor-save-row .start-btn{padding:12px 18px}
+.garage-foot{margin-top:14px;color:#79919c;font-size:10px;line-height:1.6}
+@media(max-width:760px){.garage-shell,.editor-shell{padding:16px}.garage-grid{grid-template-columns:1fr}.garage-cargrid{grid-template-columns:repeat(3,minmax(0,1fr))}#courseGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){#courseGrid{grid-template-columns:1fr}.garage-actions{width:100%}.garage-actions button{flex:1}}
 @media(max-width:650px){
  .menu-card{padding:20px 16px}.car-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .top-right{top:10px;right:10px;display:block}.score-card{min-width:118px;padding:8px 10px}.score-card strong{font-size:22px}
@@ -94,13 +135,14 @@ h1 span{color:var(--mint)}
   <div class="section-title"><span>SELECT YOUR MACHINE</span><span id="selectedName">S15</span></div>
   <div class="car-grid" id="carGrid"></div>
   <div class="menu-bottom">
+   <button class="ghost-btn" id="menuGarageBtn">GARAGE / COURSES</button>
    <div class="controls">
     <span><b>W / ↑</b> アクセル</span><span><b>S / ↓</b> ブレーキ</span><span><b>A D / ← →</b> ステア</span>
     <span><b>SPACE</b> サイドブレーキ</span><span><b>C</b> カメラ</span><span><b>R</b> リセット</span>
    </div>
    <button class="start-btn" id="startBtn">START DRIFT SESSION →</button>
   </div>
-  <div class="menu-note">オリジナルの3Dドリフト練習ゲームです。公道ではなく専用サーキットを走ります。ブラウザでThree.jsを読み込むため、インターネット接続が必要です。</div>
+  <div class="menu-note">GARAGE / COURSES から車のカラー・エンジン・足回りを改造し、4種類のコースや自作コースを選べます。Three.jsの読み込みにインターネット接続が必要です。</div>
  </div>
 </div>
 
@@ -108,7 +150,7 @@ h1 span{color:var(--mint)}
  <div class="brand glass"><span>GTN</span> / DRIFT CLUB</div>
  <div class="top-right">
   <div class="score-card glass"><small>SESSION SCORE</small><strong id="score">000000</strong><div class="best">BEST <b id="best">000000</b></div></div>
-  <div class="hud-actions"><button id="cameraBtn">CAM C</button><button id="resetBtn">RESET R</button><button id="pauseBtn">PAUSE P</button></div>
+  <div class="hud-actions"><button id="cameraBtn">CAM C</button><button id="resetBtn">RESET R</button><button id="garageBtn">GARAGE</button><button id="pauseBtn">PAUSE P</button></div>
  </div>
  <div id="mini"><canvas id="map" width="284" height="224"></canvas></div>
  <div id="drift-panel" class="glass">
@@ -129,7 +171,43 @@ h1 span{color:var(--mint)}
   <div class="touch-group"><button data-key=" ">HB</button><button data-key="w">GO</button></div>
  </div>
 </div>
-<div id="pause"><div class="pause-card"><h2>SESSION PAUSED</h2><p>ひと息ついたら、また流そう。</p><button class="start-btn" id="resumeBtn">RESUME</button><button class="hud-actions" id="backBtn" style="display:inline-block">GARAGE</button></div></div>
+<div id="pause"><div class="pause-card"><h2>SESSION PAUSED</h2><p>ひと息ついたら、また流そう。</p><button class="start-btn" id="resumeBtn">RESUME</button><button class="ghost-btn" id="backBtn">GARAGE / TUNING</button></div></div>
+<div id="garage">
+ <div class="garage-shell">
+  <div class="garage-head">
+   <div><div class="eyebrow">GTN MOTORSPORTS WORKSHOP</div><h2><span>GARAGE</span> / SETUP</h2><p>マシンを仕上げて、次のコースへ。</p></div>
+   <div class="garage-actions"><button class="ghost-btn" id="garageBackBtn">戻る</button><button class="start-btn" id="garageDriveBtn">走りに行く →</button></div>
+  </div>
+  <div class="garage-grid">
+   <section class="garage-panel">
+    <h3>01 / CAR CUSTOMIZE</h3>
+    <div class="garage-cargrid" id="garageCarGrid"></div>
+    <div class="paint-row"><label for="paintColor">ボディカラー</label><input type="color" id="paintColor" value="#d94339"></div>
+    <div class="tune-row"><label for="powerTune">エンジン出力</label><output id="powerValue">100%</output><input id="powerTune" type="range" min="80" max="160" value="100"></div>
+    <div class="tune-row"><label for="steerTune">ステアリング応答</label><output id="steerValue">100%</output><input id="steerTune" type="range" min="75" max="145" value="100"></div>
+    <div class="tune-row"><label for="gripTune">タイヤグリップ</label><output id="gripValue">100%</output><input id="gripTune" type="range" min="55" max="145" value="100"></div>
+    <div class="tune-row"><label for="wheelTune">ホイールサイズ</label><output id="wheelValue">100%</output><input id="wheelTune" type="range" min="85" max="125" value="100"></div>
+    <div class="toggle-row"><button class="toggle-chip active" id="spoilerToggle">リアウイング ON</button><button class="toggle-chip" id="aeroToggle">エアロキット OFF</button></div>
+    <p class="garage-foot">改造は車種ごとに自動保存されます。出力・ステア・グリップは走行性能に反映されます。</p>
+   </section>
+   <section class="garage-panel">
+    <h3>02 / SELECT YOUR COURSE</h3>
+    <div id="courseGrid"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="start-btn" id="createCourseBtn">＋ 自分のコースを作る</button></div>
+    <p class="garage-foot">峠・港湾・工業地帯・山道に加え、自作コースを保存して選べます。自作コースはこのブラウザに保存されます。</p>
+   </section>
+  </div>
+ </div>
+</div>
+<div id="editor">
+ <div class="editor-shell">
+  <div class="editor-head"><div><div class="eyebrow">TRACK DESIGN STUDIO</div><h2><span>CREATE</span> YOUR COURSE</h2><p>マップをクリックしてコーナーの位置を追加してください。</p></div><button class="ghost-btn" id="editorCloseBtn">閉じる</button></div>
+  <div class="editor-help">4点以上を置くと、最後の点と最初の点がつながった周回コースになります。コース幅は固定です。ポイントは「1つ戻す」で調整できます。</div>
+  <canvas id="editorCanvas" width="600" height="450"></canvas>
+  <div class="editor-tools"><button class="small-btn" id="undoPointBtn">↶ 1つ戻す</button><button class="small-btn" id="clearPointsBtn">全消去</button><span id="pointCount" class="garage-foot">0 / 30 ポイント</span></div>
+  <div class="editor-save-row"><input id="courseNameInput" maxlength="24" placeholder="コース名（例：NAOサーキット）"><button class="start-btn" id="saveCourseBtn">コースを保存</button></div>
+ </div>
+</div>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -176,59 +254,84 @@ const box = (w,h,d,mat,x,y,z,parent=scene) => {
  m.position.set(x,y,z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
 };
 
-// Closed touge practice circuit
-const routePoints = [
- new THREE.Vector3(-43,0,-25),new THREE.Vector3(-33,0,-38),new THREE.Vector3(-12,0,-43),
- new THREE.Vector3(13,0,-43),new THREE.Vector3(35,0,-34),new THREE.Vector3(44,0,-16),
- new THREE.Vector3(45,0,10),new THREE.Vector3(36,0,32),new THREE.Vector3(15,0,42),
- new THREE.Vector3(-13,0,42),new THREE.Vector3(-35,0,32),new THREE.Vector3(-45,0,13)
+// Built-in layouts and user-created courses
+const builtInTracks = [
+ {id:"touge",name:"峠・TOUGE PASS",desc:"連続コーナーと高速セクション",width:14,points:[[-43,-25],[-33,-38],[-12,-43],[13,-43],[35,-34],[44,-16],[45,10],[36,32],[15,42],[-13,42],[-35,32],[-45,13]]},
+ {id:"harbor",name:"港湾・HARBOR LOOP",desc:"広い旋回とロングドリフト",width:16,points:[[-55,-16],[-45,-42],[-15,-51],[22,-48],[51,-30],[59,-2],[48,30],[20,48],[-18,51],[-49,32],[-60,4]]},
+ {id:"industrial",name:"工業地帯・FACTORY",desc:"直角コーナーとタイトな切り返し",width:13,points:[[-43,-38],[-8,-38],[4,-22],[42,-22],[44,8],[24,8],[12,37],[-20,39],[-43,22],[-24,0],[-43,-4]]},
+ {id:"mountain",name:"山道・MOUNTAIN",desc:"細い道と連続ヘアピン",width:13,points:[[-49,-20],[-38,-43],[-10,-47],[12,-31],[38,-42],[52,-15],[34,4],[48,29],[17,45],[-6,31],[-33,45],[-51,16]]}
 ];
-const trackCurve = new THREE.CatmullRomCurve3(routePoints,true,"centripetal",.45);
-const TRACK_WIDTH = 14;
-const SAMPLES = 420;
+let customCourses=[];
+try{customCourses=JSON.parse(localStorage.getItem("gtnCustomCourses")||"[]");if(!Array.isArray(customCourses))customCourses=[];}catch(e){customCourses=[];}
+let currentTrackId="touge",routePoints=[],trackCurve=null,TRACK_WIDTH=14;
+const SAMPLES=420;
+const trackRoot=new THREE.Group();scene.add(trackRoot);
+const pointVectors=points=>points.map(p=>new THREE.Vector3(p[0],0,p[1]));
+const poleMat=material(0x3e4b50,.5,.5);
+const coneMat=material(0xf47736,.55),coneWhite=material(0xf1e9d8,.65);
 function trackSample(t){
- const p=trackCurve.getPointAt(t), tangent=trackCurve.getTangentAt(t).normalize();
- const normal=new THREE.Vector3(tangent.z,0,-tangent.x);
- return {p,tangent,normal};
+ const p=trackCurve.getPointAt((t%1+1)%1),tangent=trackCurve.getTangentAt((t%1+1)%1).normalize();
+ return {p,tangent,normal:new THREE.Vector3(tangent.z,0,-tangent.x)};
 }
 function makeStrip(offset,width,y,mat){
  const verts=[],indices=[];
  for(let i=0;i<=SAMPLES;i++){
-  const s=trackSample(i/SAMPLES),l=s.p.clone().addScaledVector(s.normal,offset+width/2),r=s.p.clone().addScaledVector(s.normal,offset-width/2);
+  const q=trackSample(i/SAMPLES),l=q.p.clone().addScaledVector(q.normal,offset+width/2),r=q.p.clone().addScaledVector(q.normal,offset-width/2);
   verts.push(l.x,y,l.z,r.x,y,r.z);
   if(i<SAMPLES){const a=i*2;indices.push(a,a+1,a+2,a+1,a+3,a+2);}
  }
  const geo=new THREE.BufferGeometry();
- geo.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));
- geo.setIndex(indices);geo.computeVertexNormals();
- const mesh=new THREE.Mesh(geo,mat);mesh.receiveShadow=true;mesh.position.y=0;scene.add(mesh);return mesh;
+ geo.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));geo.setIndex(indices);geo.computeVertexNormals();
+ const mesh=new THREE.Mesh(geo,mat);mesh.receiveShadow=true;trackRoot.add(mesh);return mesh;
 }
-makeStrip(0,TRACK_WIDTH,.035,asphaltMat);
-makeStrip(TRACK_WIDTH/2-.18,.36,.075,curbWhite);
-makeStrip(-TRACK_WIDTH/2+.18,.36,.075,curbWhite);
-
-for(let i=0;i<SAMPLES;i+=5){
- const s=trackSample(i/SAMPLES),yaw=Math.atan2(s.tangent.x,s.tangent.z);
- for(const side of [-1,1]){
-  const p=s.p.clone().addScaledVector(s.normal,side*(TRACK_WIDTH/2-.18));
-  const c=box(.42,.12,2.1,(Math.floor(i/5)%2===0?curbRed:curbWhite),p.x,.15,p.z);
-  c.rotation.y=yaw;
+function buildTrack(track){
+ trackRoot.traverse(o=>{if(o.geometry)o.geometry.dispose();});
+ trackRoot.clear();
+ currentTrackId=track.id;routePoints=pointVectors(track.points);TRACK_WIDTH=track.width||14;
+ trackCurve=new THREE.CatmullRomCurve3(routePoints,true,"centripetal",.45);
+ makeStrip(0,TRACK_WIDTH,.035,asphaltMat);
+ makeStrip(TRACK_WIDTH/2-.18,.36,.075,curbWhite);
+ makeStrip(-TRACK_WIDTH/2+.18,.36,.075,curbWhite);
+ for(let i=0;i<SAMPLES;i+=5){
+  const q=trackSample(i/SAMPLES),yaw=Math.atan2(q.tangent.x,q.tangent.z);
+  for(const side of [-1,1]){
+   const p=q.p.clone().addScaledVector(q.normal,side*(TRACK_WIDTH/2-.18));
+   const c=box(.42,.12,2.1,(Math.floor(i/5)%2===0?curbRed:curbWhite),p.x,.15,p.z,trackRoot);c.rotation.y=yaw;
+  }
  }
-}
-for(let i=0;i<SAMPLES;i+=16){
- const s=trackSample(i/SAMPLES);
- const d=box(.16,.025,2.25,curbWhite,s.p.x,.11,s.p.z);
- d.rotation.y=Math.atan2(s.tangent.x,s.tangent.z);
-}
-// Safety rails outside the course
-for(let i=0;i<SAMPLES;i+=8){
- const s=trackSample(i/SAMPLES),yaw=Math.atan2(s.tangent.x,s.tangent.z);
- for(const side of [-1,1]){
-  const p=s.p.clone().addScaledVector(s.normal,side*9.4);
-  const rail=box(.22,.72,3.7,railMat,p.x,.42,p.z);rail.rotation.y=yaw;
-  if(i%24===0){const post=box(.28,1.05,.28,darkMat,p.x,.54,p.z);post.rotation.y=yaw;}
+ for(let i=0;i<SAMPLES;i+=16){
+  const q=trackSample(i/SAMPLES),d=box(.16,.025,2.25,curbWhite,q.p.x,.11,q.p.z,trackRoot);
+  d.rotation.y=Math.atan2(q.tangent.x,q.tangent.z);
  }
+ for(let i=0;i<SAMPLES;i+=8){
+  const q=trackSample(i/SAMPLES),yaw=Math.atan2(q.tangent.x,q.tangent.z);
+  for(const side of [-1,1]){
+   const p=q.p.clone().addScaledVector(q.normal,side*(TRACK_WIDTH/2+2.4));
+   const rail=box(.22,.72,3.7,railMat,p.x,.42,p.z,trackRoot);rail.rotation.y=yaw;
+   if(i%24===0){const post=box(.28,1.05,.28,darkMat,p.x,.54,p.z,trackRoot);post.rotation.y=yaw;}
+  }
+  if(i%16===0){
+   const p=q.p.clone().addScaledVector(q.normal,TRACK_WIDTH/2+4.2);
+   box(.17,5,.17,poleMat,p.x,2.5,p.z,trackRoot);
+   box(1.05,.13,.32,material(0xffedc5,.25),p.x+.42,4.85,p.z,trackRoot);
+  }
+ }
+ for(let i=0;i<36;i++){
+  const q=trackSample(i/36+.012),side=i%2?1:-1,p=q.p.clone().addScaledVector(q.normal,side*(TRACK_WIDTH*.36));
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(.32,.85,9),coneMat);cone.position.set(p.x,.48,p.z);cone.castShadow=true;trackRoot.add(cone);
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,.12,9),coneWhite);band.position.set(p.x,.42,p.z);trackRoot.add(band);
+ }
+ const start=trackSample(.025);
+ const finish=box(TRACK_WIDTH,.035,.65,curbWhite,start.p.x,.12,start.p.z,trackRoot);
+ finish.rotation.y=Math.atan2(start.tangent.x,start.tangent.z);
 }
+function findTrack(id){return [...builtInTracks,...customCourses].find(t=>t.id===id)||builtInTracks[0];}
+function selectTrack(id){
+ const t=findTrack(id);buildTrack(t);
+ if(playerCar)resetCar(false);
+ renderCourseChoices();
+}
+buildTrack(builtInTracks[0]);
 
 // Distant hills and simple pine trees
 const hillMat=material(0x6d8870);
@@ -246,20 +349,16 @@ for(let i=0;i<145;i++){
  const crown=new THREE.Mesh(new THREE.ConeGeometry(1.15+Math.random()*.5,3.1,7),leafMats[i%leafMats.length]);crown.position.y=3;tree.add(crown);
  tree.position.set(x,0,z);scene.add(tree);
 }
-// Light poles around the course
-const poleMat=material(0x3e4b50,.5,.5);
-for(let i=0;i<32;i++){
- const s=trackSample(i/32),p=s.p.clone().addScaledVector(s.normal, i%2?11:-11);
- box(.17,5,.17,poleMat,p.x,2.5,p.z);
- const lamp=box(1.05,.13,.32,material(0xffedc5,.25),p.x+.42,4.85,p.z);
-}
-const coneMat=material(0xf47736,.55),coneWhite=material(0xf1e9d8,.65);
-for(let i=0;i<34;i++){
- const s=trackSample(i/34+.012),side=i%2?1:-1,p=s.p.clone().addScaledVector(s.normal,side*5.2);
- const cone=new THREE.Mesh(new THREE.ConeGeometry(.32,.85,9),coneMat);cone.position.set(p.x,.48,p.z);cone.castShadow=true;scene.add(cone);
- const band=new THREE.Mesh(new THREE.CylinderGeometry(.24,.28,.12,9),coneWhite);band.position.set(p.x,.42,p.z);scene.add(band);
-}
 
+const tuneDefaults=()=>({paint:null,power:1,steering:1,grip:1,wheel:1,spoiler:true,aero:false});
+let carTunes={};
+try{carTunes=JSON.parse(localStorage.getItem("gtnCarTunes")||"{}");}catch(e){carTunes={};}
+function getTune(name){
+ if(!carTunes[name])carTunes[name]=tuneDefaults();
+ else carTunes[name]={...tuneDefaults(),...carTunes[name]};
+ return carTunes[name];
+}
+function saveTunes(){try{localStorage.setItem("gtnCarTunes",JSON.stringify(carTunes));}catch(e){}}
 const cars = [
  {name:"S15",color:0xd94339,style:"COUPE"},
  {name:"S14",color:0xe5e5df,style:"COUPE"},
@@ -275,22 +374,30 @@ const cars = [
  {name:"2000-GT",color:0xc5a05b,style:"CLASSIC"}
 ];
 let selectedIndex=0;
-const carGrid=$("carGrid");
-cars.forEach((spec,index)=>{
- const b=document.createElement("button");b.className="car-choice"+(index===0?" active":"");
- b.innerHTML='<span class="swatch" style="background:#'+spec.color.toString(16).padStart(6,"0")+'"></span><strong>'+spec.name+'</strong><small>'+spec.style+'</small>';
- b.addEventListener("click",()=>selectCar(index));carGrid.appendChild(b);
-});
+const carGrid=$("carGrid"),garageCarGrid=$("garageCarGrid");
+function renderCarChoices(container){
+ if(!container)return;
+ container.innerHTML="";
+ cars.forEach((spec,index)=>{
+  const b=document.createElement("button");b.className="car-choice"+(index===selectedIndex?" active":"");
+  const tone=getTune(spec.name).paint||("#"+spec.color.toString(16).padStart(6,"0"));
+  b.innerHTML='<span class="swatch" style="background:'+tone+'"></span><strong>'+spec.name+'</strong><small>'+spec.style+'</small>';
+  b.addEventListener("click",()=>selectCar(index));container.appendChild(b);
+ });
+}
+function renderCarGrids(){renderCarChoices(carGrid);renderCarChoices(garageCarGrid);}
 function selectCar(index){
  selectedIndex=index;
- [...carGrid.children].forEach((el,i)=>el.classList.toggle("active",i===index));
+ [...carGrid.children,...garageCarGrid.children].forEach((el,i)=>el.classList.toggle("active",i===index));
  $("selectedName").textContent=cars[index].name;
  spawnPlayerCar();
+ updateTuneControls();
 }
 let playerCar=null;
 function buildCar(spec){
  const group=new THREE.Group();
- const paint=material(spec.color,.3,.48);
+ const tune=getTune(spec.name);
+ const paint=material(tune.paint||spec.color,.3,.48);
  const black=material(0x15191c,.86);
  const rim=material(0x9faab0,.34,.78);
  const lower=box(2.05,.58,4.35,paint,0,.78,0,group);
@@ -308,27 +415,41 @@ function buildCar(spec){
   box(.8,.16,.22,black,side*.58,.5,2.18,group);
  }
  const spoilerBar=box(1.75,.08,.2,black,0,1.6,-2.02,group);
- box(1.9,.13,.22,paint,0,1.72,-2.05,group);
+ const spoilerWing=box(1.9,.13,.22,paint,0,1.72,-2.05,group);
+ spoilerBar.visible=spoilerWing.visible=!!tune.spoiler;
+ if(tune.aero){
+  box(1.9,.16,.45,black,0,.48,1.88,group);
+  box(.18,.16,3.2,black,-1.02,.48,0,group);
+  box(.18,.16,3.2,black,1.02,.48,0,group);
+ }
  const wheels=[];
  for(const x of [-1.08,1.08])for(const z of [-1.42,1.42]){
-  const pivot=new THREE.Group();pivot.position.set(x,.43,z);group.add(pivot);
+  const pivot=new THREE.Group();pivot.position.set(x,.43,z);pivot.scale.setScalar(tune.wheel||1);group.add(pivot);
   const tyre=new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.3,18),black);tyre.rotation.z=Math.PI/2;tyre.castShadow=true;pivot.add(tyre);
   const hub=new THREE.Mesh(new THREE.CylinderGeometry(.23,.23,.315,12),rim);hub.rotation.z=Math.PI/2;pivot.add(hub);
   wheels.push({pivot,tyre,front:z>0});
  }
  group.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
- return {group,wheels,position:new THREE.Vector3(),velocity:new THREE.Vector3(),yaw:0,score:0};
+ return {group,wheels,position:new THREE.Vector3(),velocity:new THREE.Vector3(),yaw:0,score:0,tune};
 }
-function spawnPlayerCar(){
- if(playerCar){scene.remove(playerCar.group);}
+function spawnPlayerCar(preserve=false){
+ const previous=playerCar;
+ const savedPosition=preserve&&previous?previous.position.clone():null;
+ const savedVelocity=preserve&&previous?previous.velocity.clone():null;
+ const savedYaw=preserve&&previous?previous.yaw:null;
+ if(previous)scene.remove(previous.group);
  const spec=cars[selectedIndex],car=buildCar(spec);
- const s=trackSample(.025),start=s.p.clone().addScaledVector(s.normal,1.25);
- car.position.copy(start);car.yaw=Math.atan2(s.tangent.x,s.tangent.z);
- car.group.position.copy(start);car.group.rotation.y=car.yaw;
+ const q=trackSample(.025),start=q.p.clone().addScaledVector(q.normal,1.25);
+ car.position.copy(savedPosition||start);car.velocity.copy(savedVelocity||new THREE.Vector3());
+ car.yaw=savedYaw??Math.atan2(q.tangent.x,q.tangent.z);
+ car.group.position.copy(car.position);car.group.rotation.y=car.yaw;
  scene.add(car.group);playerCar=car;
  $("car-label").textContent=spec.name+" · FR";
 }
+renderCarGrids();
 spawnPlayerCar();
+updateTuneControls();
+renderCourseChoices();
 
 const smokeGeometry=new THREE.SphereGeometry(.34,8,7);
 const smokePool=[];
@@ -405,9 +526,121 @@ function pause(){
  paused=!paused;$("pause").style.display=paused?"grid":"none";
  $("pauseBtn").textContent=paused?"RESUME P":"PAUSE P";
 }
-function returnGarage(){
- paused=false;playing=false;$("pause").style.display="none";$("hud").style.display="none";$("menu").style.display="grid";
+
+function updateTuneControls(){
+ const tune=getTune(cars[selectedIndex].name);
+ $("paintColor").value=tune.paint||("#"+cars[selectedIndex].color.toString(16).padStart(6,"0"));
+ $("powerTune").value=Math.round(tune.power*100);$("powerValue").textContent=Math.round(tune.power*100)+"%";
+ $("steerTune").value=Math.round(tune.steering*100);$("steerValue").textContent=Math.round(tune.steering*100)+"%";
+ $("gripTune").value=Math.round(tune.grip*100);$("gripValue").textContent=Math.round(tune.grip*100)+"%";
+ $("wheelTune").value=Math.round(tune.wheel*100);$("wheelValue").textContent=Math.round(tune.wheel*100)+"%";
+ $("spoilerToggle").textContent="リアウイング "+(tune.spoiler?"ON":"OFF");
+ $("aeroToggle").textContent="エアロキット "+(tune.aero?"ON":"OFF");
+ $("spoilerToggle").classList.toggle("active",!!tune.spoiler);
+ $("aeroToggle").classList.toggle("active",!!tune.aero);
 }
+function applyTuneFromControls(){
+ const tune=getTune(cars[selectedIndex].name);
+ tune.paint=$("paintColor").value;
+ tune.power=Number($("powerTune").value)/100;
+ tune.steering=Number($("steerTune").value)/100;
+ tune.grip=Number($("gripTune").value)/100;
+ tune.wheel=Number($("wheelTune").value)/100;
+ $("powerValue").textContent=Math.round(tune.power*100)+"%";
+ $("steerValue").textContent=Math.round(tune.steering*100)+"%";
+ $("gripValue").textContent=Math.round(tune.grip*100)+"%";
+ $("wheelValue").textContent=Math.round(tune.wheel*100)+"%";
+ saveTunes();renderCarGrids();spawnPlayerCar(true);
+}
+function renderCourseChoices(){
+ const grid=$("courseGrid");if(!grid)return;
+ grid.innerHTML="";
+ [...builtInTracks,...customCourses].forEach(track=>{
+  const button=document.createElement("button");
+  button.className="course-choice"+(track.id===currentTrackId?" active":"")+(track.id.startsWith("custom-")?" custom":"");
+  const title=document.createElement("strong");title.textContent=track.name;
+  const desc=document.createElement("small");desc.textContent=track.desc||(track.points.length+"コーナーポイントで作成");
+  button.append(title,desc);button.addEventListener("click",()=>{selectTrack(track.id);});
+  grid.appendChild(button);
+ });
+}
+let garageReturnToSession=false;
+function openGarage(){
+ garageReturnToSession=playing;
+ if(playing){paused=true;$("hud").style.display="none";$("pause").style.display="none";}
+ else $("menu").style.display="none";
+ $("garage").style.display="grid";renderCarGrids();renderCourseChoices();updateTuneControls();
+}
+function closeGarage(){
+ $("garage").style.display="none";
+ if(garageReturnToSession){playing=true;paused=false;$("hud").style.display="block";}
+ else $("menu").style.display="grid";
+}
+function driveFromGarage(){
+ $("garage").style.display="none";
+ if(!garageReturnToSession){totalScore=0;$("score").textContent="000000";resetCar(false);}
+ playing=true;paused=false;$("pause").style.display="none";$("menu").style.display="none";$("hud").style.display="block";
+ toast("SESSION START · LET'S DRIFT");
+}
+$("paintColor").addEventListener("input",applyTuneFromControls);
+["powerTune","steerTune","gripTune","wheelTune"].forEach(id=>$(id).addEventListener("input",applyTuneFromControls));
+$("spoilerToggle").addEventListener("click",()=>{const t=getTune(cars[selectedIndex].name);t.spoiler=!t.spoiler;saveTunes();updateTuneControls();spawnPlayerCar(true);renderCarGrids();});
+$("aeroToggle").addEventListener("click",()=>{const t=getTune(cars[selectedIndex].name);t.aero=!t.aero;saveTunes();updateTuneControls();spawnPlayerCar(true);renderCarGrids();});
+
+// The editor uses a top-down 120 x 90 metre drawing area.
+let draftPoints=[];
+const editorCanvas=$("editorCanvas"),editorCtx=editorCanvas.getContext("2d");
+function drawEditor(){
+ const c=editorCanvas,ctx=editorCtx,w=c.width,h=c.height;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle="#14232b";ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle="#29404a";ctx.lineWidth=1;
+ for(let x=0;x<=w;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+ for(let y=0;y<=h;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ ctx.fillStyle="#8ba3ad";ctx.font="12px system-ui";ctx.fillText("START / FINISH",12,20);
+ if(draftPoints.length>1){
+  ctx.beginPath();draftPoints.forEach((p,i)=>{const x=(p[0]+60)/120*w,y=(p[1]+45)/90*h;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+  if(draftPoints.length>=3)ctx.closePath();
+  ctx.strokeStyle="#53f2cb";ctx.lineWidth=9;ctx.lineJoin="round";ctx.lineCap="round";ctx.stroke();
+  ctx.strokeStyle="#e9f9f4";ctx.lineWidth=2;ctx.stroke();
+ }
+ draftPoints.forEach((p,i)=>{
+  const x=(p[0]+60)/120*w,y=(p[1]+45)/90*h;
+  ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fillStyle=i===0?"#ffad66":"#53f2cb";ctx.fill();
+  ctx.fillStyle="#07131b";ctx.font="bold 10px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(i+1),x,y);
+ });
+ ctx.textAlign="left";ctx.textBaseline="alphabetic";
+ $("pointCount").textContent=draftPoints.length+" / 30 ポイント";
+}
+function openEditor(){
+ draftPoints=[];$("courseNameInput").value="";
+ $("garage").style.display="none";$("editor").style.display="grid";drawEditor();
+}
+function closeEditor(){
+ $("editor").style.display="none";$("garage").style.display="grid";renderCourseChoices();
+}
+editorCanvas.addEventListener("click",e=>{
+ if(draftPoints.length>=30)return;
+ const r=editorCanvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*120-60,z=(e.clientY-r.top)/r.height*90-45;
+ draftPoints.push([Math.round(x),Math.round(z)]);drawEditor();
+});
+$("undoPointBtn").addEventListener("click",()=>{draftPoints.pop();drawEditor();});
+$("clearPointsBtn").addEventListener("click",()=>{draftPoints=[];drawEditor();});
+$("saveCourseBtn").addEventListener("click",()=>{
+ if(draftPoints.length<4){alert("コースを保存するには、4点以上のポイントが必要です。");return;}
+ const name=$("courseNameInput").value.trim()||("MY COURSE "+(customCourses.length+1));
+ const track={id:"custom-"+Date.now(),name,desc:"自作コース · "+draftPoints.length+"ポイント",width:14,points:draftPoints.map(p=>[...p])};
+ customCourses.push(track);
+ try{localStorage.setItem("gtnCustomCourses",JSON.stringify(customCourses));}catch(e){alert("ブラウザの保存容量が不足しているため保存できませんでした。");customCourses.pop();return;}
+ $("editor").style.display="none";$("garage").style.display="grid";
+ selectTrack(track.id);renderCourseChoices();toast("COURSE SAVED: "+name);
+});
+$("createCourseBtn").addEventListener("click",openEditor);
+$("editorCloseBtn").addEventListener("click",closeEditor);
+$("garageBackBtn").addEventListener("click",closeGarage);
+$("garageDriveBtn").addEventListener("click",driveFromGarage);
+$("menuGarageBtn").addEventListener("click",openGarage);
+$("garageBtn").addEventListener("click",openGarage);
+$("backBtn").addEventListener("click",openGarage);
 addEventListener("keydown",e=>{
  const k=e.key.toLowerCase();keys[k]=true;
  if([" ","arrowup","arrowdown","arrowleft","arrowright"].includes(k))e.preventDefault();
@@ -425,7 +658,7 @@ $("cameraBtn").onclick=setCamera;
 $("resetBtn").onclick=()=>resetCar();
 $("pauseBtn").onclick=pause;
 $("resumeBtn").onclick=pause;
-$("backBtn").onclick=returnGarage;
+$("backBtn").onclick=openGarage;
 
 // Touch buttons for phones/tablets
 document.querySelectorAll("[data-key]").forEach(btn=>{
@@ -457,7 +690,8 @@ function updatePhysics(dt){
  const forward=new THREE.Vector3(Math.sin(car.yaw),0,Math.cos(car.yaw));
  const right=new THREE.Vector3(Math.cos(car.yaw),0,-Math.sin(car.yaw));
  let fwd=car.velocity.dot(forward);
- const steerRate=(.48+Math.min(Math.abs(fwd),34)*.047)*(handbrake ? 1.38 : 1);
+ const tune=car.tune||getTune(cars[selectedIndex].name);
+ const steerRate=(.48+Math.min(Math.abs(fwd),34)*.047)*(handbrake ? 1.38 : 1)*tune.steering;
  car.yaw+=steer*steerRate*dt*(fwd<-.5?-1:1);
 
  // Keep world momentum while the chassis rotates, then resolve it into the new car axes.
@@ -465,14 +699,14 @@ function updatePhysics(dt){
  const newRight=new THREE.Vector3(Math.cos(car.yaw),0,-Math.sin(car.yaw));
  fwd=car.velocity.dot(newForward);
  let lat=car.velocity.dot(newRight);
- if(throttle)fwd+=22*dt;
+ if(throttle)fwd+=22*tune.power*dt;
  if(brake){
   if(fwd>1)fwd=Math.max(0,fwd-34*dt);
   else fwd-=11*dt;
  }
- fwd=THREE.MathUtils.clamp(fwd,-12,39);
+ fwd=THREE.MathUtils.clamp(fwd,-12,39*tune.power);
  fwd*=Math.exp(-(handbrake ? .16 : .055)*dt);
- lat*=Math.exp(-(handbrake ? 1.9 : 6.8)*dt);
+ lat*=Math.exp(-(handbrake ? 1.9 : 6.8)*tune.grip*dt);
  car.velocity.copy(newForward.multiplyScalar(fwd).add(newRight.multiplyScalar(lat)));
  car.position.addScaledVector(car.velocity,dt);
  const roadDistance=nearestTrackDistance(car.position.x,car.position.z);
@@ -553,7 +787,7 @@ function drawMap(){
  const canvas=$("map"),ctx=canvas.getContext("2d");
  ctx.clearRect(0,0,canvas.width,canvas.height);
  ctx.fillStyle="#091722";ctx.fillRect(0,0,canvas.width,canvas.height);
- const sx=x=>canvas.width/2+x*2.28,sz=z=>canvas.height/2+z*2.28;
+ const sx=x=>canvas.width/2+x*1.85,sz=z=>canvas.height/2+z*1.85;
  ctx.beginPath();
  for(let i=0;i<=260;i++){const p=trackCurve.getPointAt(i/260);if(i===0)ctx.moveTo(sx(p.x),sz(p.z));else ctx.lineTo(sx(p.x),sz(p.z));}
  ctx.closePath();ctx.lineWidth=21;ctx.strokeStyle="#7c888d";ctx.stroke();
