@@ -456,21 +456,23 @@ function updatePhysics(dt){
  const handbrake=!!keys[" "];
  const forward=new THREE.Vector3(Math.sin(car.yaw),0,Math.cos(car.yaw));
  const right=new THREE.Vector3(Math.cos(car.yaw),0,-Math.sin(car.yaw));
- let fwd=car.velocity.dot(forward),lat=car.velocity.dot(right);
+ let fwd=car.velocity.dot(forward);
+ const steerRate=(.48+Math.min(Math.abs(fwd),34)*.047)*(handbrake?1.38:1);
+ car.yaw+=steer*steerRate*dt*(fwd<-.5?-1:1);
 
+ // Keep world momentum while the chassis rotates, then resolve it into the new car axes.
+ const newForward=new THREE.Vector3(Math.sin(car.yaw),0,Math.cos(car.yaw));
+ const newRight=new THREE.Vector3(Math.cos(car.yaw),0,-Math.sin(car.yaw));
+ fwd=car.velocity.dot(newForward);
+ let lat=car.velocity.dot(newRight);
  if(throttle)fwd+=22*dt;
  if(brake){
   if(fwd>1)fwd=Math.max(0,fwd-34*dt);
   else fwd-=11*dt;
  }
  fwd=THREE.MathUtils.clamp(fwd,-12,39);
- const steerRate=(.48+Math.min(Math.abs(fwd),34)*.047)*(handbrake?1.38:1);
- car.yaw+=steer*steerRate*dt*(fwd<-.5?-1:1);
  fwd*=Math.exp(-(handbrake?.16:.055)*dt);
- lat*=Math.exp(-(handbrake?1.25:6.8)*dt);
-
- const newForward=new THREE.Vector3(Math.sin(car.yaw),0,Math.cos(car.yaw));
- const newRight=new THREE.Vector3(Math.cos(car.yaw),0,-Math.sin(car.yaw));
+ lat*=Math.exp(-(handbrake?1.9:6.8)*dt);
  car.velocity.copy(newForward.multiplyScalar(fwd).add(newRight.multiplyScalar(lat)));
  car.position.addScaledVector(car.velocity,dt);
  const roadDistance=nearestTrackDistance(car.position.x,car.position.z);
