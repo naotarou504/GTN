@@ -686,7 +686,7 @@ function updatePhysics(dt){
  const car=playerCar;
  const throttle=(keys.w||keys.arrowup?1:0);
  const brake=(keys.s||keys.arrowdown?1:0);
- const steer=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0);
+ const steer=(keys.a||keys.arrowleft?1:0)-(keys.d||keys.arrowright?1:0);
  const handbrake=!!keys[" "];
  const forward=new THREE.Vector3(Math.sin(car.yaw),0,Math.cos(car.yaw));
  const right=new THREE.Vector3(Math.cos(car.yaw),0,-Math.sin(car.yaw));
